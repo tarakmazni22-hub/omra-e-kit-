@@ -1,0 +1,17 @@
+{
+  "name": "omrae-Kit",
+  "short_name": "omrae-Kit",
+  "description": "Le guide de ta Omra et de ta visite de Médine, étape par étape, avec les invocations en audio.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#134337",
+  "theme_color": "#134337",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
