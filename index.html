@@ -4498,7 +4498,7 @@ function kiswaTex(){const[c,g]=cvs(512,512);g.fillStyle='#0b0b0c';g.fillRect(0,0
  const by=150;g.fillStyle='#1a1408';g.fillRect(0,by,512,58);g.strokeStyle='#D9B45A';g.lineWidth=3;g.strokeRect(-2,by+3,516,52);
  g.strokeStyle='#E8C878';g.lineWidth=3;g.lineCap='round';for(let x=14;x<500;x+=26){g.beginPath();g.moveTo(x,by+40);g.bezierCurveTo(x+6,by+12,x+14,by+48,x+20,by+18);g.stroke();g.beginPath();g.arc(x+10,by+44,2,0,7);g.stroke()}
  return tex(c)}
-function rockColor(h,max){const t=Math.max(0,Math.min(1,h/max));const a=[0x6b,0x3f,0x2c],b=[0xb0,0x73,0x52],d=[0xd8,0xb0,0x8c];const m=t<0.6?a.map((v,i)=>v+(b[i]-v)*t/0.6):b.map((v,i)=>v+(d[i]-v)*(t-0.6)/0.4);return new THREE.Color(m[0]/255,m[1]/255,m[2]/255)}
+function rockColor(h,max){const t=Math.max(0,Math.min(1,h/max));const a=[0x4e,0x2c,0x1f],b=[0x7c,0x45,0x2f],d=[0x9c,0x68,0x4a];const m=t<0.6?a.map((v,i)=>v+(b[i]-v)*t/0.6):b.map((v,i)=>v+(d[i]-v)*(t-0.6)/0.4);return new THREE.Color(m[0]/255,m[1]/255,m[2]/255)}
 const glowMint=k=>new THREE.Color(MINT).multiplyScalar(k);
 
 /* ---------- moteur ---------- */
@@ -4647,7 +4647,7 @@ function build(host,kind,opts){
   session.addEventListener('end',()=>{renderer.setAnimationLoop(null);renderer.xr.enabled=false;xr=false;scene.remove(ret);domRoot.remove();root.scale.setScalar(1);root.position.set(0,0,0);root.visible=true;scene.background=BG;scene.fog=fog;ground.visible=grid.visible=scan.visible=pts.visible=true;lab.style.display='';sun.castShadow=true;resize();requestAnimationFrame(loop)})}
 
  // --- boucle
- function resize(){const w=W(),h=H();if(!w||!h)return;renderer.setSize(w,h,false);el.style.width=w+'px';el.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();if(composer){composer.setPixelRatio(PR);composer.setSize(w,h)}}
+ function resize(){const w=W(),h=H();if(!w||!h)return;renderer.setSize(w,h,false);el.style.width=w+'px';el.style.height=h+'px';cam.aspect=w/h;if(XP)cam.setViewOffset(w,h,0,Math.round(h*0.2),w,h);cam.updateProjectionMatrix();if(composer){composer.setPixelRatio(PR);composer.setSize(w,h)}}
  resize();const ro=new ResizeObserver(resize);ro.observe(host);
  let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(host);
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){Object.assign(cur,{T:def.T.clone(),rad:def.rad,theta:def.theta,phi:def.phi})}
@@ -4919,19 +4919,26 @@ SCENES.quba=function(C){const{THREE,scene,add,mat,NIGHT,M4}=C;
 /* ---- Uḥud ---- */
 SCENES.uhud=function(C){const{THREE,scene,add,mat,NIGHT,M4}=C;
  // montagne (crêtes)
- const G=new THREE.PlaneGeometry(2200,900,150,70);G.rotateX(-Math.PI/2);const p=G.attributes.position;const col=[];const HM=230;
- const ridges=[[-700,-480,260,190],[-350,-420,300,230],[0,-460,280,220],[350,-430,320,200],[700,-470,260,180],[-150,-300,170,120],[220,-320,150,110],[-520,-330,140,90]];
- for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-430;let h=0;ridges.forEach(([rx,rz,s,a])=>{const d=((x-rx)**2)/(s*s*2.2)+((z-rz)**2)/(s*s*0.9);h=Math.max(h,a*Math.exp(-d))});h+=Math.sin(x*0.03)*6+Math.cos(z*0.05+x*0.01)*5;const edge=Math.max(0,Math.min(1,(-(z)-160)/140));h*=edge;p.setXYZ(i,x,Math.max(0,h),z);col.push(...rockColor(h,HM).toArray())}
+ const G=new THREE.PlaneGeometry(2400,1000,200,90);G.rotateX(-Math.PI/2);const p=G.attributes.position;const col=[];const HM=230;
+ const ridges=[[-700,-480,260,190],[-350,-420,300,230],[0,-460,280,220],[350,-430,320,200],[700,-470,260,180],[-150,-300,170,120],[220,-320,150,110],[-520,-330,140,90],[520,-560,200,150],[-60,-600,220,160]];
+ const nz=(x,z)=>Math.sin(x*0.021+z*0.013)*0.5+Math.sin(x*0.047-z*0.031)*0.3+Math.sin(x*0.11+z*0.09)*0.15+Math.sin(x*0.23-z*0.19)*0.07;
+ const ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-470;let h=0;
+  ridges.forEach(([rx,rz,s,a])=>{const d=((x-rx)**2)/(s*s*2.2)+((z-rz)**2)/(s*s*0.9);h=Math.max(h,a*Math.exp(-d))});
+  h*=0.82+0.32*nz(x,z);h+=Math.max(0,h-20)*0.18*nz(x*2.3,z*2.3);
+  const fall=ss(-150,-300,z)*ss(-1180,-950,x)*ss(1180,950,x)*ss(-970,-820,z);h*=fall;
+  p.setXYZ(i,x,h>1.5?h:-4,z);col.push(...rockColor(h,HM).toArray())}
  G.setAttribute('color',new THREE.Float32BufferAttribute(col,3));G.computeVertexNormals();
- add(new THREE.Mesh(G,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true})),true,true);
+ add(new THREE.Mesh(G,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95,flatShading:true,envMapIntensity:0.2})),true,true);
  // cimetière des martyrs
  const cm=C.plaza(-70,70,-40,40,0.6);cm.material[2].color.set(0xD9CDB0);
  const wall=new THREE.Mesh(new THREE.BoxGeometry(140,3.5,80),C.ivory);const wm=new THREE.Mesh(new THREE.BoxGeometry(136,3.6,76),mat(0xD9CDB0));
  [[0,-40,140,1.2],[0,40,140,1.2],[-70,0,1.2,80],[70,0,1.2,80]].forEach(([x,z,w,d])=>add(new THREE.Mesh(new THREE.BoxGeometry(w,3.5,d),C.ivory)).position.set(x,2.3,z));
  const gr=[];for(let x=-50;x<=50;x+=7)for(let z=-25;z<=25;z+=8)gr.push([x,z]);const gm=new THREE.InstancedMesh(new THREE.BoxGeometry(1.6,0.7,3),mat(0xA79C84),gr.length);gr.forEach(([x,z],i)=>{M4.makeTranslation(x,1,z);gm.setMatrixAt(i,M4)});scene.add(gm);
  // Jabal ar-Rumāh (mont des archers), au sud
- const rg=new THREE.ConeGeometry(70,34,24,6);const rp=rg.attributes.position;const rc=[];for(let i=0;i<rp.count;i++){const y=rp.getY(i)+17;rp.setY(i,y);rp.setX(i,rp.getX(i)*(1+Math.sin(i)*0.06));rc.push(...rockColor(y*1.1,HM).toArray())}rg.setAttribute('color',new THREE.Float32BufferAttribute(rc,3));rg.computeVertexNormals();
- const rm=add(new THREE.Mesh(rg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true})));rm.position.set(60,0,190);rm.scale.set(1.5,1,0.9);
+ const rg=new THREE.CircleGeometry(95,40,0,Math.PI*2);rg.rotateX(-Math.PI/2);{const gg=new THREE.PlaneGeometry(220,160,44,32);gg.rotateX(-Math.PI/2);const rp=gg.attributes.position,rc=[];
+  for(let i=0;i<rp.count;i++){const x=rp.getX(i),z=rp.getZ(i);const d=(x*x)/(95*95)+(z*z)/(62*62);let h=44*Math.exp(-d*2.2)*(0.85+0.3*nz(x*3+400,z*3));if(h<1.2)h=-3;rp.setY(i,h);rc.push(...rockColor(h*3.2,HM).toArray())}
+  gg.setAttribute('color',new THREE.Float32BufferAttribute(rc,3));gg.computeVertexNormals();const rm=add(new THREE.Mesh(gg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95,flatShading:true,envMapIntensity:0.2})));rm.position.set(60,0,190)}
  C.glowLine([new THREE.Vector3(-30,36,170),new THREE.Vector3(60,36,165),new THREE.Vector3(150,36,180)],0.8,0.6);
  // mosquée Sayyid ash-Shuhadā’
  const mx=-190,mz=40;C.plaza(mx-70,mx+70,mz-50,mz+50,0.6);
@@ -4945,7 +4952,7 @@ SCENES.uhud=function(C){const{THREE,scene,add,mat,NIGHT,M4}=C;
  return{target:[0,40,-120],rad:1600,theta:-0.3,phi:0.82,
   pois:[
    {t:'Le mont Uḥud',s:'Le Prophète ﷺ a dit de cette montagne :',aud:'uhud-0',label:'Mont Uḥud',cam:{T:[0,60,-200],rad:1650,theta:-0.3,phi:0.82}},
-   {t:'Le cimetière des martyrs',s:'Environ soixante-dix compagnons y reposent, dont Ḥamza ibn ‘Abd al-Muṭṭalib. On les salue et on invoque Allah pour eux :',aud:'uhud-2',label:'Cimetière des martyrs',cam:{T:[0,0,0],rad:330,theta:-0.2,phi:0.8}},
+   {t:'Le cimetière des martyrs',s:'Environ soixante-dix compagnons y reposent, dont Ḥamza ibn ‘Abd al-Muṭṭalib. On les salue et on invoque Allah pour eux :',aud:'uhud-2',label:'Cimetière des martyrs',cam:{T:[0,0,-10],rad:400,theta:0.15,phi:0.72}},
    {t:'Jabal ar-Rumāh',s:'Le mont des archers. Leur départ de leur poste, lors de la bataille d’Uḥud en l’an 3 de l’Hégire, rappelle l’importance d’obéir au Messager ﷺ.',label:'Jabal ar-Rumāh',cam:{T:[60,20,190],rad:280,theta:0.4,phi:0.8}}],size:800,rMin:250,rMax:2200,minorR:900,
   labels:[{p:[-120,150,-330],t:'Mont Uḥud',s:'« Une montagne qui nous aime »',hi:1},{p:[0,6,-30],t:'Cimetière des martyrs',s:'dont Ḥamza ibn ‘Abd al-Muṭṭalib'},{p:[60,40,215],t:'Jabal ar-Rumāh',s:'Le mont des archers',small:1},{p:[mx,40,mz],t:'Mosquée Sayyid ash-Shuhadā’',small:1,minor:1}]}};
 })();
