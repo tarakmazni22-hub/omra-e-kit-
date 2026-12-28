@@ -403,6 +403,7 @@ main>*{animation:up .35s ease both}
 .rep{display:none;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sapin);background:var(--mint2);border-radius:999px;padding:6px 12px}
 .rep.show{display:inline-flex}
 .im-ctl .rep{position:absolute;top:-46px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.osrc{font-size:13px;font-weight:500;color:var(--mousse,#2B6858);margin:6px 0 18px;padding-left:10px;border-left:2px solid #3DDC97}.osrc b{font-weight:700}
 </style>
 <div class="app"><header class="top" id="top"></header><main id="view"></main></div>
 <nav class="dock" aria-label="Navigation"><div class="in" id="dock"></div></nav>
@@ -496,7 +497,6 @@ window.SECTIONS = [
  ]}
 ];
 
-;(function(){var S="Ṣaḥīḥ al-Adhkār · authentification de Cheikh al-Albānī";(window.SECTIONS||[]).forEach(function(s){(s.cards||[]).forEach(function(c){if(c.ph&&!c.src&&!/^Sourate/.test(c.title||"")&&c.kind!=="quran")c.src=S})})})();
 window.MEDINE = [
  { id:"nabawi", title:"Masjid an-Nabawi", sub:"La mosquée du Prophète ﷺ", blocks:[
    {t:"text", p:"La visite de Médine ne fait pas partie des rites de la ‘Omra, mais c’est une visite bénie. On voyage avec l’intention de prier dans la mosquée du Prophète ﷺ."},
@@ -5384,7 +5384,7 @@ window.JANAZA = { id:"janaza", title:"La prière mortuaire", sub:"Ṣalāt al-ja
   tawafAnim(document.getElementById('cv'),{big:true})}
  function timeline(limit,P){P=P||PAR.omra;const L=P.list;const nx=L.find(s=>!done[s.id]);const list=limit?L.slice(0,limit):L;
   return `<ol class="tl">${list.map((s,i)=>`<li class="${done[s.id]?'done':''}${nx&&nx.id===s.id?' next':''}"><a href="#${P.pre}-${s.id}"><span class="node">${ico(s.icon)}</span><span class="t"><span class="k">${P.label} ${i+1}${done[s.id]?' · faite':''}</span><strong>${s.title}</strong><small>${saw(s.sub)}</small></span></a></li>`).join('')}</ol>`}
- function omra(){renderDock('omra');header();view.innerHTML=settingsHTML()+`<span class="eyebrow">Le parcours</span><h1>Les étapes <span class="l">de la ‘Omra</span></h1>`+timeline(0,PAR.omra)+(window.JANAZA?`<a class="jz" href="#janaza"><span class="jz-i">${ico('pray')}</span><span class="jz-t"><small>Bon à savoir · au Ḥaram</small><strong>La prière mortuaire</strong><span>Les 4 takbīr et les invocations, pas à pas</span></span>${ico('arrow')}</a>`:'')}
+ function omra(){renderDock('omra');header();view.innerHTML=settingsHTML()+`<span class="eyebrow">Le parcours</span><h1>Les étapes <span class="l">de la ‘Omra</span></h1><p class="osrc">Invocations tirées de <b>Ṣaḥīḥ al-Adhkār</b> · authentification de Cheikh al-Albānī</p>`+timeline(0,PAR.omra)+(window.JANAZA?`<a class="jz" href="#janaza"><span class="jz-i">${ico('pray')}</span><span class="jz-t"><small>Bon à savoir · au Ḥaram</small><strong>La prière mortuaire</strong><span>Les 4 takbīr et les invocations, pas à pas</span></span>${ico('arrow')}</a>`:'')}
  function section(id,P){P=P||PAR.omra;const L=P.list;renderDock(P===PAR.omra?'omra':P===PAR.medine?'medine':'accueil');const i=L.findIndex(s=>s.id===id);if(i<0)return P===PAR.omra?omra():medine();const s=L[i],prev=L[i-1],next=L[i+1];header(s.title,P.back);
   const nInv=s.cards.filter(c=>c.ph).length;
   let h=settingsHTML()+(P.solo?'':`<div class="chips" aria-hidden="true">${L.map((x,k)=>`<a class="${k===i?'c':done[x.id]?'d':''}"></a>`).join('')}</div>`)+`
