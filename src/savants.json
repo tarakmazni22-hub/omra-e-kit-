@@ -32,6 +32,13 @@
    "full": "Muḥammad Ibn Ṣāliḥ Ibn ʿUthaymīn",
    "letter": "ع",
    "hon": "رحمه الله"
+  },
+  {
+   "who": "fz",
+   "short": "al-Fawzān",
+   "full": "Ṣāliḥ al-Fawzān",
+   "letter": "ف",
+   "hon": "حفظه الله"
   }
  ],
  "items": [
@@ -47,7 +54,8 @@
    "title_ar": "حكم اغتسال المحرم للعمرة في بيته",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · al-Liqāʾ ash-Shahrī n° 72",
    "url": "https://binothaimeen.net/",
-   "dur": 28.3
+   "dur": 28.3,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-15d0659f",
@@ -61,7 +69,8 @@
    "title_ar": "الاحتياط في الإحرام في الطائرة",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · Liqāʾ al-Bāb al-Maftūḥ n° 91",
    "url": "https://binothaimeen.net/",
-   "dur": 39.5
+   "dur": 39.5,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-268744bf",
@@ -75,7 +84,23 @@
    "title_ar": "حكم تطييب ملابس الإحرام",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · al-Liqāʾ ash-Shahrī n° 73",
    "url": "https://binothaimeen.net/",
-   "dur": 60.6
+   "dur": 60.6,
+   "arl": "Texte arabe original"
+  },
+  {
+   "id": "fz-01510",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "interdits",
+   "q": "La femme en iḥrām peut-elle consommer du safran ?",
+   "fr": "Le safran, lorsqu’on le met dans le café ou ailleurs, n’est pas considéré comme un parfum. Mais la femme ne le met ni sur son corps ni sur ses vêtements. Le boire avec le café ou une autre boisson : je n’y vois pas d’empêchement.",
+   "note": "",
+   "ar": "الزعفران ليس من الطيب إذا جُعل في القهوة أو في غيرها، لا يعتبر من الطيب، لكن لا تضعه المرأة على بدنها ولا على ثيابها، لكن أن تشربه مع القهوة أو مع شراب آخر فلا أرى مانعًا من ذلك.",
+   "title_ar": "ما حكم استعمال المرأة المعتدة والمحرمة للزعفران؟ فتاوى صالح فوزان الفوزان فتوى 01510",
+   "src": "Émission « Nūr ʿalā ad-Darb » · épisode n° 349 · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/01510_202012",
+   "dur": 24.2,
+   "arl": "Transcription arabe (automatique, à vérifier)"
   },
   {
    "id": "bo-4a27b904",
@@ -89,7 +114,53 @@
    "title_ar": "هل لا بد أن تكون ركعتا الطواف خلف المقام؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · Liqāʾ al-Bāb al-Maftūḥ n° 226",
    "url": "https://binothaimeen.net/",
-   "dur": 27.5
+   "dur": 27.5,
+   "arl": "Texte arabe original"
+  },
+  {
+   "id": "fz-00035",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "tawaf",
+   "q": "Ma sœur n’a pas prié les deux rakʿa du ṭawāf pendant sa ʿOmra : que devons-nous faire ?",
+   "fr": "Les deux rakʿa du ṭawāf ne sont pas obligatoires, et la ʿOmra est valide, si Allah le veut.",
+   "note": "",
+   "ar": "ركعتا الطواف ليستا بواجبتين، والعمرة صحيحة إن شاء الله.",
+   "title_ar": "أخبرتني أختي بعد الانتهاء من العمرة أنها لم تصل ركعتي الطواف،فهل ركعتي الطواف واجبة، وهل يلزمنا شيء؟ فتاوى صالح فوزان الفوزان فتوى 00035",
+   "src": "Émission « Nūr ʿalā ad-Darb » · épisode n° 309 · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/00035_202012",
+   "dur": 31.1,
+   "arl": "Transcription arabe (automatique, à vérifier)"
+  },
+  {
+   "id": "fz-02730",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "tawaf",
+   "q": "Parler de choses de la vie courante pendant le ṭawāf l’annule-t-il ?",
+   "fr": "Parler pendant le ṭawāf est permis. Mais le mieux, pour le musulman qui tourne autour de la Maison d’Allah, est de s’occuper de l’adoration, du dhikr et de l’invocation, et non de discussions, car cela est contraire à ce qui est préférable. Cela n’affecte pas pour autant la validité du ṭawāf : la parole permise ne l’annule pas, même si c’est moins bien. Le mieux est de s’occuper du rappel d’Allah, exalté soit-Il.",
+   "note": "",
+   "ar": "الكلام في حال الطواف جائز، لكن الأولى للمسلم الذي يطوف ببيت الله أن يشتغل بالعبادة والذكر والدعاء، ولا يشتغل بالكلام؛ لأن اشتغاله بالكلام خلاف الأولى، لكنه لا يؤثر على صحة الطواف. الكلام المباح لا يؤثر على صحة الطواف وإن كان خلاف الأولى، الأولى أن يشتغل بذكر الله عز وجل.",
+   "title_ar": "هل يؤثر الكلام أثناء الطواف بالبيت بغير الأدعية المشروعة؟ الشيخ مشروع فتاوى صالح فوزان الفوزان فتوى 02730",
+   "src": "Émission « Nūr ʿalā ad-Darb » · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/02730_202012",
+   "dur": 31.2,
+   "arl": "Transcription arabe (automatique, à vérifier)"
+  },
+  {
+   "id": "fz-02881",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "tawaf",
+   "q": "Peut-on faire une courte pause pendant le ṭawāf, puis reprendre ?",
+   "fr": "Parmi les conditions de validité du ṭawāf, il y a la continuité entre les tours, et dans un même tour jusqu’à le terminer. Mais il est permis de l’interrompre pour une raison valable : si la prière commence pendant qu’il tourne, il prie, puis après le salām il continue les tours restants à partir de ce qu’il a déjà fait. De même, s’il se sent faible pendant un tour, se repose un peu puis continue, il n’y a pas de mal, si Allah le veut, en cas de besoin. Mais s’il interrompt sans besoin, ou laisse un long moment entre les tours, il doit recommencer le ṭawāf depuis le début, car il a rompu la continuité sans excuse.",
+   "note": "",
+   "ar": "المعلوم أن من شروط صحة الطواف الموالاة بين الأشواط، وكذلك الاستمرار في الشوط الواحد حتى يكمله، إلا أنه يجوز للعذر أن يقطع الموالاة، كما لو أقيمت الصلاة وهو يطوف فإنه يصلي، ثم إذا سلّم يوالي بقية أشواط الطواف ويبني على ما مضى منها، وكذلك لو ضعف في أثناء الشوط واستراح قليلًا ثم واصل فلا حرج في ذلك إن شاء الله للحاجة. أما إذا قطع الموالاة من غير حاجة، أو مثلًا فصل بين الأشواط فصلًا طويلًا، فإنه بذلك لا بد من استئناف الطواف من أوله؛ لأنه أخلّ بالموالاة من غير عذر.",
+   "title_ar": "هل يجوز قطع الطواف لفترة قصيرة ثم استئنافه؟ الشيخ مشروع فتاوى صالح فوزان الفوزان فتوى 02881",
+   "src": "Émission « Nūr ʿalā ad-Darb » · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/02881_202012",
+   "dur": 69.7,
+   "arl": "Transcription arabe (automatique, à vérifier)"
   },
   {
    "id": "bo-4e9ea317",
@@ -103,7 +174,8 @@
    "title_ar": "ماذا تفعل المرأة الحائض في الميقات؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · Fatwas sur la femme",
    "url": "https://binothaimeen.net/",
-   "dur": 48.9
+   "dur": 48.9,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-42baf64d",
@@ -117,7 +189,8 @@
    "title_ar": "هل تحية المسجد الحرام الطواف أم الصلاة ؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · enregistrement n° 328",
    "url": "https://binothaimeen.net/",
-   "dur": 45.6
+   "dur": 45.6,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-d6086ca6",
@@ -131,7 +204,8 @@
    "title_ar": "هل يشرع بعد ركعتي الطواف في العمرة الشرب من ماء زمزم؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · Liqāʾ al-Bāb al-Maftūḥ n° 198",
    "url": "https://binothaimeen.net/",
-   "dur": 19.4
+   "dur": 19.4,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-1b0a0908",
@@ -145,7 +219,8 @@
    "title_ar": "فضل الصلاة في المسجد الحرام والمسجد النبوي",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · enregistrement n° 65",
    "url": "https://binothaimeen.net/",
-   "dur": 56.3
+   "dur": 56.3,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-5e058df4",
@@ -159,7 +234,8 @@
    "title_ar": "قدم من مكة للمدينة ولن يبقى فيها طويلا فلو مر بمسجد قباء هل يصلي ركعتين؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · enregistrement n° 358",
    "url": "https://binothaimeen.net/",
-   "dur": 54.1
+   "dur": 54.1,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-cfb1b5d6",
@@ -173,7 +249,8 @@
    "title_ar": "هل للمرأة أن تصلي في روضة المسجد النبوي ؟",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · Fatwas sur la femme",
    "url": "https://binothaimeen.net/",
-   "dur": 63.2
+   "dur": 63.2,
+   "arl": "Texte arabe original"
   },
   {
    "id": "bo-ad0e5351",
@@ -187,7 +264,38 @@
    "title_ar": "حديث :\" من صلى في المسجد النبوي ثمانين صلاة متتابعة..\"",
    "src": "Site officiel du Cheikh Ibn ʿUthaymīn · enregistrement n° 277",
    "url": "https://binothaimeen.net/",
-   "dur": 41.1
+   "dur": 41.1,
+   "arl": "Texte arabe original"
+  },
+  {
+   "id": "fz-01560",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "medine",
+   "q": "Prier dans la Rawḍa, est-ce prier auprès de la tombe du Prophète ﷺ ?",
+   "fr": "La noble Rawḍa est l’espace entre le minbar du Messager ﷺ et sa maison : elle n’a pas de lien avec la tombe. Il n’est donc pas permis de croire que l’on prie auprès de la tombe : on prie dans la mosquée du Messager ﷺ, dans sa Rawḍa. Il a dit ﷺ : « Une prière dans ma mosquée que voici vaut mieux que mille prières dans les autres mosquées, sauf la Mosquée sacrée ; et une prière dans la Mosquée sacrée vaut cent mille prières ailleurs. » On prie donc dans la mosquée du Messager ﷺ, et non auprès de la tombe. Croire le contraire est une croyance fausse, car le Prophète ﷺ a interdit de prier auprès des tombes.",
+   "note": "",
+   "ar": "الروضة الشريفة هي ما بين منبر الرسول صلى الله عليه وسلم وبيته، ولا علاقة لها بالقبر، فلا يجوز أن الإنسان يعتقد أنه يصلي عند القبر، وإنما يصلي في مسجد الرسول صلى الله عليه وسلم في روضته. قال صلى الله عليه وسلم: «صلاة في مسجدي هذا خير من ألف صلاة فيما سواه من المساجد إلا المسجد الحرام، وصلاة في المسجد الحرام بمائة ألف صلاة فيما سواه». فالصلاة إنما هي في مسجد الرسول صلى الله عليه وسلم وليست عند القبر، فلا يجوز للإنسان أن يعتقد هذا الاعتقاد؛ لأنه اعتقاد باطل، وقد نهى النبي صلى الله عليه وسلم عن الصلاة عند القبور.",
+   "title_ar": "ما حكم الصلاة في الروضة المباركة عند قبر الرسول ﷺ ، علما أنها غير الفريضة وغير تحية للمسجد؟ فتاوى صالح فوزان الفوزان فتوى 01560",
+   "src": "Émission « Nūr ʿalā ad-Darb » · épisode n° 341 · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/01560_202012",
+   "dur": 50.1,
+   "arl": "Transcription arabe (automatique, à vérifier)"
+  },
+  {
+   "id": "fz-03101",
+   "who": "fz",
+   "name": "Cheikh Ṣāliḥ al-Fawzān",
+   "cat": "medine",
+   "q": "Les hadiths qui encouragent à visiter la tombe du Prophète ﷺ sont-ils authentiques ?",
+   "fr": "Aucun hadith n’est établi du Prophète ﷺ au sujet de la visite de sa tombe. Les hadiths rapportés spécifiquement à ce sujet sont tous soit inventés et mensongers, soit extrêmement faibles : on ne peut pas s’appuyer dessus. Ce qui est établi, c’est l’encouragement à visiter les tombes en général, comme il a dit ﷺ : « Je vous avais interdit de visiter les tombes ; visitez-les, car elles rappellent l’au-delà. » Il a encouragé à visiter les tombes pour en tirer leçon, invoquer pour les morts et demander pardon pour eux, sans voyager spécialement pour cela. Les hadiths sur la visite de sa tombe en particulier sont très faibles ou mensongers, comme l’ont expliqué les imams : al-Ḥāfiẓ Ibn Ḥajar, Shaykh al-Islām Ibn Taymiyya, al-Ḥāfiẓ Ibn ʿAbd al-Hādī et d’autres.",
+   "note": "À Médine, on se rend à la Mosquée du Prophète ﷺ pour y prier ; une fois sur place, on salue le Prophète ﷺ et ses deux compagnons (voir l’étape Masjid an-Nabawī).",
+   "ar": "لم يثبت عن النبي صلى الله عليه وسلم في زيارة قبره حديث، وإنما الأحاديث الواردة في خصوص زيارة قبره عليه الصلاة والسلام كلها إما موضوعة مكذوبة أو ضعيفة متناهية الضعف، لا يجوز العمل بها. وإنما الثابت الحث على زيارة القبور عمومًا، كما قال صلى الله عليه وسلم: «كنت نهيتكم عن زيارة القبور فزوروها فإنها تذكر بالآخرة». الثابت عن النبي صلى الله عليه وسلم الحث على زيارة القبور لأجل الاعتبار والدعاء للأموات والاستغفار لهم، بدون سفر وبدون شد رحل. أما زيارة قبره صلى الله عليه وسلم بخصوصه فالأحاديث الواردة فيها إما واهية متناهية الضعف أو مكذوبة على النبي صلى الله عليه وسلم، كما بيّن ذلك أئمة الإسلام كالحافظ ابن حجر وشيخ الإسلام ابن تيمية والحافظ ابن عبد الهادي وغيرهم من أئمة الحديث.",
+   "title_ar": "هناك الكثير من الأحاديث تحث وقد توجب زيارة قبر النبيﷺأو زيارة مسجده فهل هي صحيحة أو موضوعة؟ فتاوى صالح فوزان الفوزان فتوى 03101",
+   "src": "Émission « Nūr ʿalā ad-Darb » · extrait par le projet Kibār al-ʿUlamāʾ",
+   "url": "https://archive.org/details/03101_202012",
+   "dur": 69.1,
+   "arl": "Transcription arabe (automatique, à vérifier)"
   }
  ]
 }

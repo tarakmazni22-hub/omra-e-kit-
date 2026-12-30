@@ -4,7 +4,7 @@
  const D=window.SAVANTS_DATA;if(!D)return;
  const CAT=Object.fromEntries(D.cats);
  const STEP={ihram:'ihram',talbiya:'ihram',voyage:'ihram',entree:'mecque',kaaba:'mecque',tawaf:'tawaf',maqam:'tawaf',zamzam:'mecque',say:'sai',taqsir:'sai',fin:'sai',nabawi:'medine',baqi:'medine',quba:'medine',uhud:'medine'};
- const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’'ʿʾ]/g,'');
  const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
  const SV={
@@ -52,7 +52,7 @@
   <div class="sv-bar" data-sv-bar="${it.id}" aria-hidden="true"><i></i></div>
   ${isO?`<div class="sv-body"><div class="sv-ctl"><span class="sv-t" data-sv-t="${it.id}">0:00 / ${fmt(it.dur)}</span><div class="sv-spd" role="group" aria-label="Vitesse">${[1,0.8].map(r=>`<button type="button" data-sv-rate="${r}" aria-pressed="${rate===r}">${r===1?'Normale':'Lente'}</button>`).join('')}</div></div>
    <p class="sv-k">Réponse du Cheikh · traduction</p><p class="sv-fr">${esc(it.fr)}</p>${it.note?`<p class="sv-note">${esc(it.note)}</p>`:''}
-   <details class="sv-ar"><summary>Texte arabe original</summary><p lang="ar" dir="rtl">${esc(it.ar)}</p></details>
+   <details class="sv-ar"><summary>${esc(it.arl||'Texte arabe original')}</summary><p lang="ar" dir="rtl">${esc(it.ar)}</p></details>
    <p class="sv-src">${esc(it.name)} ${hon(it.who)}<br>${esc(it.src)} · <a href="${esc(it.url)}" target="_blank" rel="noopener">voir la source ${SV.ext}</a></p></div>`:''}
  </article>`}
  function list(){const n=norm(q).trim();return D.items.filter(x=>(!cat||x.cat===cat)&&(!n||norm(x.q+' '+x.fr+' '+CAT[x.cat]+' '+x.name).includes(n)))}
@@ -70,7 +70,7 @@
   <label class="sv-search">${SV.search}<input id="sv-q" type="search" placeholder="Parfum, règles, Zamzam, Rawḍa…" value="${esc(q)}" autocomplete="off" aria-label="Rechercher une question"></label>
   <div class="sv-cats" role="group" aria-label="Thèmes"><button type="button" data-sv-cat="" aria-pressed="${!cat}">Tout</button>${D.cats.map(([k,l])=>`<button type="button" data-sv-cat="${k}" aria-pressed="${cat===k}">${l}</button>`).join('')}</div>
   <div id="sv-list" class="sv-list"></div>
-  <p class="sv-disc">Audios : sources officielles de ${D.scholars.map(x=>'Cheikh '+x.full).join(', ')}. Traduction omrae-Kit, à titre indicatif : en cas de doute, demande à un savant de confiance.</p>`;
+  <p class="sv-disc">Chaque fiche indique la source de l’audio. Traduction omrae-Kit, à titre indicatif : en cas de doute, demande à un savant de confiance.</p>`;
   const inp=document.getElementById('sv-q');inp.addEventListener('input',()=>{q=inp.value;renderList()});
   renderList()}
  document.addEventListener('click',async e=>{const t=e.target.closest('[data-sv-play],[data-sv-open],[data-sv-cat],[data-sv-rate],[data-sv-close],[data-sv-dlall]');if(!t)return;

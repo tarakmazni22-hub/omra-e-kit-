@@ -87,3 +87,34 @@ ITEMS = [
  (BO, 'ad0e5351', 'medine', "Prier de nombreuses prières de suite à la Mosquée du Prophète garantit-il son intercession ?",
   "(On lui demande : « Celui qui prie quatre-vingts prières de suite à la Mosquée du Prophète en arrivant à temps pour le takbīr d’ouverture aura l’intercession du Messager ﷺ » : est-ce authentique ?) Je ne connais rien de son authenticité. Mais l’intercession du Messager ﷺ a beaucoup d’autres causes, par exemple : répondre au muezzin, puis, à la fin de l’appel, prier sur le Prophète ﷺ et demander pour lui al-Wasīla ; son intercession lui devient alors acquise."),
 ]
+
+# ---------- Cheikh Ṣāliḥ al-Fawzān ----------
+# Site officiel (alfawzan.af.org.sa) hors service : certificat expiré depuis avril 2026.
+# Audios tirés de « Fatāwā Nūr ʿalā ad-Darb », extraits et classés par l'équipe du projet
+# Kibār al-ʿUlamāʾ, publiés sur archive.org (collection alfirdwsiy1433).
+# Texte arabe = transcription automatique (Whisper) légèrement corrigée : À VÉRIFIER à l'écoute.
+FZ = 'fz'
+FZ_EP = {'01510':'349','00035':'309','01560':'341'}
+FZ_AR = {
+ '01510':"الزعفران ليس من الطيب إذا جُعل في القهوة أو في غيرها، لا يعتبر من الطيب، لكن لا تضعه المرأة على بدنها ولا على ثيابها، لكن أن تشربه مع القهوة أو مع شراب آخر فلا أرى مانعًا من ذلك.",
+ '00035':"ركعتا الطواف ليستا بواجبتين، والعمرة صحيحة إن شاء الله.",
+ '02730':"الكلام في حال الطواف جائز، لكن الأولى للمسلم الذي يطوف ببيت الله أن يشتغل بالعبادة والذكر والدعاء، ولا يشتغل بالكلام؛ لأن اشتغاله بالكلام خلاف الأولى، لكنه لا يؤثر على صحة الطواف. الكلام المباح لا يؤثر على صحة الطواف وإن كان خلاف الأولى، الأولى أن يشتغل بذكر الله عز وجل.",
+ '02881':"المعلوم أن من شروط صحة الطواف الموالاة بين الأشواط، وكذلك الاستمرار في الشوط الواحد حتى يكمله، إلا أنه يجوز للعذر أن يقطع الموالاة، كما لو أقيمت الصلاة وهو يطوف فإنه يصلي، ثم إذا سلّم يوالي بقية أشواط الطواف ويبني على ما مضى منها، وكذلك لو ضعف في أثناء الشوط واستراح قليلًا ثم واصل فلا حرج في ذلك إن شاء الله للحاجة. أما إذا قطع الموالاة من غير حاجة، أو مثلًا فصل بين الأشواط فصلًا طويلًا، فإنه بذلك لا بد من استئناف الطواف من أوله؛ لأنه أخلّ بالموالاة من غير عذر.",
+ '01560':"الروضة الشريفة هي ما بين منبر الرسول صلى الله عليه وسلم وبيته، ولا علاقة لها بالقبر، فلا يجوز أن الإنسان يعتقد أنه يصلي عند القبر، وإنما يصلي في مسجد الرسول صلى الله عليه وسلم في روضته. قال صلى الله عليه وسلم: «صلاة في مسجدي هذا خير من ألف صلاة فيما سواه من المساجد إلا المسجد الحرام، وصلاة في المسجد الحرام بمائة ألف صلاة فيما سواه». فالصلاة إنما هي في مسجد الرسول صلى الله عليه وسلم وليست عند القبر، فلا يجوز للإنسان أن يعتقد هذا الاعتقاد؛ لأنه اعتقاد باطل، وقد نهى النبي صلى الله عليه وسلم عن الصلاة عند القبور.",
+ '03101':"لم يثبت عن النبي صلى الله عليه وسلم في زيارة قبره حديث، وإنما الأحاديث الواردة في خصوص زيارة قبره عليه الصلاة والسلام كلها إما موضوعة مكذوبة أو ضعيفة متناهية الضعف، لا يجوز العمل بها. وإنما الثابت الحث على زيارة القبور عمومًا، كما قال صلى الله عليه وسلم: «كنت نهيتكم عن زيارة القبور فزوروها فإنها تذكر بالآخرة». الثابت عن النبي صلى الله عليه وسلم الحث على زيارة القبور لأجل الاعتبار والدعاء للأموات والاستغفار لهم، بدون سفر وبدون شد رحل. أما زيارة قبره صلى الله عليه وسلم بخصوصه فالأحاديث الواردة فيها إما واهية متناهية الضعف أو مكذوبة على النبي صلى الله عليه وسلم، كما بيّن ذلك أئمة الإسلام كالحافظ ابن حجر وشيخ الإسلام ابن تيمية والحافظ ابن عبد الهادي وغيرهم من أئمة الحديث.",
+}
+ITEMS += [
+ (FZ, '01510', 'interdits', "La femme en iḥrām peut-elle consommer du safran ?",
+  "Le safran, lorsqu’on le met dans le café ou ailleurs, n’est pas considéré comme un parfum. Mais la femme ne le met ni sur son corps ni sur ses vêtements. Le boire avec le café ou une autre boisson : je n’y vois pas d’empêchement."),
+ (FZ, '00035', 'tawaf', "Ma sœur n’a pas prié les deux rakʿa du ṭawāf pendant sa ʿOmra : que devons-nous faire ?",
+  "Les deux rakʿa du ṭawāf ne sont pas obligatoires, et la ʿOmra est valide, si Allah le veut."),
+ (FZ, '02730', 'tawaf', "Parler de choses de la vie courante pendant le ṭawāf l’annule-t-il ?",
+  "Parler pendant le ṭawāf est permis. Mais le mieux, pour le musulman qui tourne autour de la Maison d’Allah, est de s’occuper de l’adoration, du dhikr et de l’invocation, et non de discussions, car cela est contraire à ce qui est préférable. Cela n’affecte pas pour autant la validité du ṭawāf : la parole permise ne l’annule pas, même si c’est moins bien. Le mieux est de s’occuper du rappel d’Allah, exalté soit-Il."),
+ (FZ, '02881', 'tawaf', "Peut-on faire une courte pause pendant le ṭawāf, puis reprendre ?",
+  "Parmi les conditions de validité du ṭawāf, il y a la continuité entre les tours, et dans un même tour jusqu’à le terminer. Mais il est permis de l’interrompre pour une raison valable : si la prière commence pendant qu’il tourne, il prie, puis après le salām il continue les tours restants à partir de ce qu’il a déjà fait. De même, s’il se sent faible pendant un tour, se repose un peu puis continue, il n’y a pas de mal, si Allah le veut, en cas de besoin. Mais s’il interrompt sans besoin, ou laisse un long moment entre les tours, il doit recommencer le ṭawāf depuis le début, car il a rompu la continuité sans excuse."),
+ (FZ, '01560', 'medine', "Prier dans la Rawḍa, est-ce prier auprès de la tombe du Prophète ﷺ ?",
+  "La noble Rawḍa est l’espace entre le minbar du Messager ﷺ et sa maison : elle n’a pas de lien avec la tombe. Il n’est donc pas permis de croire que l’on prie auprès de la tombe : on prie dans la mosquée du Messager ﷺ, dans sa Rawḍa. Il a dit ﷺ : « Une prière dans ma mosquée que voici vaut mieux que mille prières dans les autres mosquées, sauf la Mosquée sacrée ; et une prière dans la Mosquée sacrée vaut cent mille prières ailleurs. » On prie donc dans la mosquée du Messager ﷺ, et non auprès de la tombe. Croire le contraire est une croyance fausse, car le Prophète ﷺ a interdit de prier auprès des tombes."),
+ (FZ, '03101', 'medine', "Les hadiths qui encouragent à visiter la tombe du Prophète ﷺ sont-ils authentiques ?",
+  "Aucun hadith n’est établi du Prophète ﷺ au sujet de la visite de sa tombe. Les hadiths rapportés spécifiquement à ce sujet sont tous soit inventés et mensongers, soit extrêmement faibles : on ne peut pas s’appuyer dessus. Ce qui est établi, c’est l’encouragement à visiter les tombes en général, comme il a dit ﷺ : « Je vous avais interdit de visiter les tombes ; visitez-les, car elles rappellent l’au-delà. » Il a encouragé à visiter les tombes pour en tirer leçon, invoquer pour les morts et demander pardon pour eux, sans voyager spécialement pour cela. Les hadiths sur la visite de sa tombe en particulier sont très faibles ou mensongers, comme l’ont expliqué les imams : al-Ḥāfiẓ Ibn Ḥajar, Shaykh al-Islām Ibn Taymiyya, al-Ḥāfiẓ Ibn ʿAbd al-Hādī et d’autres.",
+  "À Médine, on se rend à la Mosquée du Prophète ﷺ pour y prier ; une fois sur place, on salue le Prophète ﷺ et ses deux compagnons (voir l’étape Masjid an-Nabawī)."),
+]
