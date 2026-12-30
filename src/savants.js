@@ -1,4 +1,4 @@
-/* omrae-Kit — « Questions aux savants » : fatwas audio d'Ibn Bāz et d'Ibn ʿUthaymīn, traduites en français.
+/* omrae-Kit — « Questions aux savants » : fatwas audio de grands savants, traduites en français.
    Les audios sont des fichiers séparés (savants/<id>.mp3), chargés à la demande puis gardés pour le hors-ligne. */
 (function(){
  const D=window.SAVANTS_DATA;if(!D)return;
@@ -18,8 +18,9 @@
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>'
  };
- const mono=w=>`<span class="sv-av ${w}" aria-hidden="true">${w==='bb'?'ب':'ع'}</span>`;
- const short=w=>w==='bb'?'Ibn Bāz':'Ibn ʿUthaymīn';
+ const SCH=Object.fromEntries(D.scholars.map(x=>[x.who,x]));
+ const mono=w=>`<span class="sv-av ${w}" aria-hidden="true">${SCH[w].letter}</span>`;
+ const short=w=>SCH[w].short;const hon=w=>`<bdi lang="ar">${SCH[w].hon}</bdi>`;
  /* ---------- lecteur partagé ---------- */
  const A=new Audio();A.preload='auto';let cur=null,rate=1;const URLS={};
  async function urlOf(id){if(URLS[id])return URLS[id];const r=await fetch((/\/demo-agences\//.test(location.pathname)?'../':'')+'savants/'+id+'.mp3');if(!r.ok)throw new Error(r.status);URLS[id]=URL.createObjectURL(await r.blob());return URLS[id]}
@@ -40,19 +41,19 @@
   mini();prog()}
  function mini(){let m=document.querySelector('.sv-mini');if(!cur||!location.hash.startsWith('#savants')){if(m)m.remove();return}
   const it=item(cur);if(!m){m=document.createElement('div');m.className='sv-mini';document.body.appendChild(m)}
-  m.innerHTML=`${mono(it.who)}<button type="button" class="sv-mtx" data-sv-open="${it.id}"><strong>${esc(it.q)}</strong><small>${short(it.who)} · <bdi lang="ar">رحمه الله</bdi></small></button><button type="button" class="sv-mpl" data-sv-play="${it.id}" aria-label="Lecture">${!A.paused?SV.pause:SV.play}</button><button type="button" class="sv-mx" data-sv-close aria-label="Fermer le lecteur">${SV.x}</button><i class="sv-mbar"></i>`}
+  m.innerHTML=`${mono(it.who)}<button type="button" class="sv-mtx" data-sv-open="${it.id}"><strong>${esc(it.q)}</strong><small>${short(it.who)} · ${hon(it.who)}</small></button><button type="button" class="sv-mpl" data-sv-play="${it.id}" aria-label="Lecture">${!A.paused?SV.pause:SV.play}</button><button type="button" class="sv-mx" data-sv-close aria-label="Fermer le lecteur">${SV.x}</button><i class="sv-mbar"></i>`}
  window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#savants')){A.pause();const m=document.querySelector('.sv-mini');if(m)m.remove()}});
  /* ---------- rendu ---------- */
  let cat='',q='',open=null;
  function cardHTML(it){const isO=open===it.id;
   return `<article class="sv-card ${isO?'open':''} ${cur===it.id?'playing':''}" data-id="${it.id}" id="sv-${it.id}">
   <div class="sv-top"><button type="button" class="sv-pl" data-sv-play="${it.id}" aria-label="Écouter la réponse">${cur===it.id&&!A.paused?SV.pause:SV.play}</button>
-   <button type="button" class="sv-qb" data-sv-open="${it.id}" aria-expanded="${isO}"><small>${esc(CAT[it.cat])}</small><strong>${esc(it.q)}</strong><span class="sv-who">${short(it.who)} <bdi lang="ar">رحمه الله</bdi> · ${fmt(it.dur)}</span></button></div>
+   <button type="button" class="sv-qb" data-sv-open="${it.id}" aria-expanded="${isO}"><small>${esc(CAT[it.cat])}</small><strong>${esc(it.q)}</strong><span class="sv-who">${short(it.who)} ${hon(it.who)} · ${fmt(it.dur)}</span></button></div>
   <div class="sv-bar" data-sv-bar="${it.id}" aria-hidden="true"><i></i></div>
   ${isO?`<div class="sv-body"><div class="sv-ctl"><span class="sv-t" data-sv-t="${it.id}">0:00 / ${fmt(it.dur)}</span><div class="sv-spd" role="group" aria-label="Vitesse">${[1,0.8].map(r=>`<button type="button" data-sv-rate="${r}" aria-pressed="${rate===r}">${r===1?'Normale':'Lente'}</button>`).join('')}</div></div>
    <p class="sv-k">Réponse du Cheikh · traduction</p><p class="sv-fr">${esc(it.fr)}</p>${it.note?`<p class="sv-note">${esc(it.note)}</p>`:''}
    <details class="sv-ar"><summary>Texte arabe original</summary><p lang="ar" dir="rtl">${esc(it.ar)}</p></details>
-   <p class="sv-src">${esc(it.name)} <bdi lang="ar">رحمه الله</bdi><br>${esc(it.src)} · <a href="${esc(it.url)}" target="_blank" rel="noopener">voir la source ${SV.ext}</a></p></div>`:''}
+   <p class="sv-src">${esc(it.name)} ${hon(it.who)}<br>${esc(it.src)} · <a href="${esc(it.url)}" target="_blank" rel="noopener">voir la source ${SV.ext}</a></p></div>`:''}
  </article>`}
  function list(){const n=norm(q).trim();return D.items.filter(x=>(!cat||x.cat===cat)&&(!n||norm(x.q+' '+x.fr+' '+CAT[x.cat]+' '+x.name).includes(n)))}
  function renderList(){const el=document.getElementById('sv-list');if(!el)return;const L=list();
@@ -60,17 +61,16 @@
   document.querySelectorAll('.sv-cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.svCat===cat));sync()}
  function render(view,header,renderDock,h){renderDock('accueil');header('Questions aux savants','#accueil');
   const c=h.slice(7).replace(/^-/,'');cat=CAT[c]?c:'';if(cat)q='';open=null;
-  const nbb=D.items.filter(x=>x.who==='bb').length,nbo=D.items.length-nbb;
   view.innerHTML=`<section class="sv-hero"><div class="sv-glow" aria-hidden="true"></div>
    <span class="sv-eb">Questions aux savants</span>
    <h1>Les réponses <span>des savants</span>, à écouter.</h1>
    <p><b>La voix originale, traduite en français.</b><br>Des réponses courtes aux questions que se pose chaque pèlerin, de l’iḥrām à Médine.</p>
-   <div class="sv-sch"><span>${mono('bb')}<b>Ibn Bāz</b><small>${nbb} réponses</small></span><span>${mono('bo')}<b>Ibn ʿUthaymīn</b><small>${nbo} réponses</small></span></div>
+   <div class="sv-sch">${D.scholars.map(x=>`<span>${mono(x.who)}<b>${x.short}</b><small>${D.items.filter(i=>i.who===x.who).length} réponses audio</small></span>`).join('')}</div>
    <button type="button" class="sv-dl" data-sv-dlall>${SV.dl}<span>Tout garder pour le hors-ligne · ${(D.items.reduce((a,x)=>a+x.dur,0)/60|0)} min</span></button></section>
   <label class="sv-search">${SV.search}<input id="sv-q" type="search" placeholder="Parfum, règles, Zamzam, Rawḍa…" value="${esc(q)}" autocomplete="off" aria-label="Rechercher une question"></label>
   <div class="sv-cats" role="group" aria-label="Thèmes"><button type="button" data-sv-cat="" aria-pressed="${!cat}">Tout</button>${D.cats.map(([k,l])=>`<button type="button" data-sv-cat="${k}" aria-pressed="${cat===k}">${l}</button>`).join('')}</div>
   <div id="sv-list" class="sv-list"></div>
-  <p class="sv-disc">Audios : sites officiels de Cheikh ʿAbd al-ʿAzīz Ibn Bāz et de Cheikh Muḥammad Ibn ʿUthaymīn (رحمهما الله). Traduction omrae-Kit, à titre indicatif : en cas de doute, demande à un savant de confiance.</p>`;
+  <p class="sv-disc">Audios : sources officielles de ${D.scholars.map(x=>'Cheikh '+x.full).join(', ')}. Traduction omrae-Kit, à titre indicatif : en cas de doute, demande à un savant de confiance.</p>`;
   const inp=document.getElementById('sv-q');inp.addEventListener('input',()=>{q=inp.value;renderList()});
   renderList()}
  document.addEventListener('click',async e=>{const t=e.target.closest('[data-sv-play],[data-sv-open],[data-sv-cat],[data-sv-rate],[data-sv-close],[data-sv-dlall]');if(!t)return;
@@ -83,8 +83,8 @@
    for(const it of D.items){try{await urlOf(it.id)}catch(x){}n++;s.textContent=`Téléchargement… ${n}/${D.items.length}`}
    s.textContent='Disponible hors connexion ✓'}});
  /* lien « Questions sur cette étape » */
- function stepLink(stepId){const c=STEP[stepId];if(!c)return '';const n=D.items.filter(x=>x.cat===c).length;
-  return `<a class="sv-step" href="#savants-${c}">${mono('bb')}<span><small>Questions aux savants</small><strong>${esc(CAT[c])} · ${n} réponses audio</strong></span>${SV.chev}</a>`}
- const homeCard=()=>`<a class="sv-home" href="#savants"><span class="sv-hi">${SV.mic}</span><span class="sv-ht"><small>Nouveau · audio traduit</small><strong>Questions aux savants</strong><span>Ibn Bāz et Ibn ʿUthaymīn répondent à tes questions</span></span>${SV.chev}</a>`;
+ function stepLink(stepId){const c=STEP[stepId];if(!c)return '';const n=D.items.filter(x=>x.cat===c).length;if(!n)return '';
+  return `<a class="sv-step" href="#savants-${c}">${mono(D.scholars[0].who)}<span><small>Questions aux savants</small><strong>${esc(CAT[c])} · ${n} réponse${n>1?'s':''} audio</strong></span>${SV.chev}</a>`}
+ const homeCard=()=>`<a class="sv-home" href="#savants"><span class="sv-hi">${SV.mic}</span><span class="sv-ht"><small>Nouveau · audio traduit</small><strong>Questions aux savants</strong><span>${D.scholars.length>1?D.scholars.map(x=>x.short).join(', ').replace(/, ([^,]*)$/,' et $1')+' répondent':'Cheikh '+D.scholars[0].short+' répond'} à tes questions</span></span>${SV.chev}</a>`;
  window.SAV={render,stepLink,homeCard};
 })();

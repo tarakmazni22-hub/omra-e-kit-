@@ -2,6 +2,10 @@
 # Usage : python3 src/build_savants.py <dossier_fatwa_scratch>
 import json,sys,re,subprocess,os
 sys.path.insert(0,'src');from savants_fr import ITEMS,CATS
+# Savants affichés dans l'app (Ibn Bāz retiré à la demande du propriétaire, 2026-12-30).
+ACTIVE=['bo']
+SCHOLARS={'bo':dict(who='bo',short='Ibn ʿUthaymīn',full='Muḥammad Ibn Ṣāliḥ Ibn ʿUthaymīn',letter='ع',hon='رحمه الله'),
+ 'bb':dict(who='bb',short='Ibn Bāz',full='ʿAbd al-ʿAzīz Ibn Bāz',letter='ب',hon='رحمه الله')}
 P=sys.argv[1]
 bb={x['id']:x for x in json.load(open(P+'/bb.json'))+json.load(open(P+'/bb_med.json'))}
 bo={x['id'][:8]:x for x in json.load(open(P+'/bo_sel.json'))}
@@ -37,6 +41,7 @@ os.makedirs('savants',exist_ok=True)
 out=[]
 for it in ITEMS:
     who,key,cat,q,fr=it[:5];note=it[5] if len(it)>5 else ''
+    if who not in ACTIVE:continue
     if who=='bb':
         x=bb[key];ar,ss=clean_bb(x['a']);mp=f'{P}/bb_mp3/{key}.mp3'
         src='Site officiel du Cheikh Ibn Bāz'+(' · Cours sur Bulūgh al-Marām' if ss else '');url=x['url'];name='Cheikh ʿAbd al-ʿAzīz Ibn Bāz'
@@ -48,5 +53,6 @@ for it in ITEMS:
         subprocess.run(['ffmpeg','-v','error','-y','-i',mp,'-vn','-map_metadata','-1','-af','highpass=f=70,loudnorm=I=-17:TP=-1.5','-ac','1','-ar','22050','-b:a','32k',dst],check=True)
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',dst],capture_output=True,text=True).stdout)
     out.append(dict(id=fid,who=who,name=name,cat=cat,q=q,fr=fr,note=note,ar=ar,title_ar=x['title'],src=src,url=url,dur=round(d,1)))
-json.dump(dict(cats=CATS,items=out),open('src/savants.json','w'),ensure_ascii=False,indent=1)
+CATS=[c for c in CATS if any(o['cat']==c[0] for o in out)]
+json.dump(dict(cats=CATS,scholars=[SCHOLARS[w] for w in ACTIVE],items=out),open('src/savants.json','w'),ensure_ascii=False,indent=1)
 print(len(out),'fiches',sum(o['dur'] for o in out)/60,'min')
