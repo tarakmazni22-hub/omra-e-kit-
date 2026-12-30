@@ -59,7 +59,7 @@
  function renderList(){const el=document.getElementById('sv-list');if(!el)return;const L=list();
   el.innerHTML=L.length?L.map(cardHTML).join(''):`<p class="sv-empty">Aucune réponse pour « ${esc(q)} ». Essaie « parfum », « règles », « Zamzam »…</p>`;
   document.querySelectorAll('.sv-cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.svCat===cat));sync()}
- function render(view,header,renderDock,h){renderDock('accueil');header('Questions aux savants','#accueil');
+ function render(view,header,renderDock,h){renderDock('savants');header('Questions aux savants');
   const c=h.slice(7).replace(/^-/,'');cat=CAT[c]?c:'';if(cat)q='';open=null;
   view.innerHTML=`<section class="sv-hero"><div class="sv-glow" aria-hidden="true"></div>
    <span class="sv-eb">Questions aux savants</span>
@@ -86,5 +86,6 @@
  function stepLink(stepId){const c=STEP[stepId];if(!c)return '';const n=D.items.filter(x=>x.cat===c).length;if(!n)return '';
   return `<a class="sv-step" href="#savants-${c}">${mono(D.scholars[0].who)}<span><small>Questions aux savants</small><strong>${esc(CAT[c])} · ${n} réponse${n>1?'s':''} audio</strong></span>${SV.chev}</a>`}
  const homeCard=()=>`<a class="sv-home" href="#savants"><span class="sv-hi">${SV.mic}</span><span class="sv-ht"><small>Nouveau · audio traduit</small><strong>Questions aux savants</strong><span>${D.scholars.length>1?D.scholars.map(x=>x.short).join(', ').replace(/, ([^,]*)$/,' et $1')+' répondent':'Cheikh '+D.scholars[0].short+' répond'} à tes questions</span></span>${SV.chev}</a>`;
- window.SAV={render,stepLink,homeCard};
+ const dockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H11l-4 3.5V16H6.5a2 2 0 0 1-2-2z"/><path d="M10 8.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 13.6h.01"/></svg>';
+ window.SAV={render,stepLink,homeCard,dockIcon};
 })();

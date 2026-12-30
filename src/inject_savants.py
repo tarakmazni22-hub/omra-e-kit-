@@ -17,5 +17,8 @@ rep("""<span>Les 4 takbīr et les invocations, pas à pas</span></span>${ico('ar
   <section class="xph" aria-label="Expérience 3D">""")
 rep("h+=`<div class=\"pager\">${prev?","h+=(window.SAV&&!P.solo?SAV.stepLink(s.id):'');h+=`<div class=\"pager\">${prev?")
 rep("title:c.title,txt:[c.title,c.ph,c.fr,c.intro].join(' ')})})));return out}",
-    "title:c.title,txt:[c.title,c.ph,c.fr,c.intro].join(' ')})})));(window.SAVANTS_DATA?SAVANTS_DATA.items:[]).forEach(x=>out.push({h:'#savants',jump:'sv-'+x.id,where:'Questions aux savants · '+(x.who==='bb'?'Ibn Bāz':'Ibn ʿUthaymīn'),title:x.q,txt:x.q+' '+x.fr}));return out}")
+    "title:c.title,txt:[c.title,c.ph,c.fr,c.intro].join(' ')})})));(window.SAVANTS_DATA?SAVANTS_DATA.items:[]).forEach(x=>out.push({h:'#savants',jump:'sv-'+x.id,where:'Questions aux savants · '+(SAVANTS_DATA.scholars.find(y=>y.who===x.who)||{}).short,title:x.q,txt:x.q+' '+x.fr}));return out}")
+rep("function renderDock(cur){const items=[['accueil','Accueil','home'],['omra','Omra','kaaba'],['medine','Médine','mosque'],['favoris','Favoris','star']];",
+    "function renderDock(cur){const items=[['accueil','Accueil','home'],['omra','Omra','kaaba'],['medine','Médine','mosque'],['savants','Q&R','qa'],['favoris','Favoris','star']];if(!window.SAV)items.splice(3,1);")
+rep("${i==='users'?GI.users:ico(i)}","${i==='users'?GI.users:i==='qa'?SAV.dockIcon:ico(i)}")
 open(p,'w',encoding='utf-8').write(s);print('ok',len(s))

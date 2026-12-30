@@ -5426,7 +5426,7 @@ window.JANAZA = { id:"janaza", title:"La prière mortuaire", sub:"Ṣalāt al-ja
  function renderList(){const el=document.getElementById('sv-list');if(!el)return;const L=list();
   el.innerHTML=L.length?L.map(cardHTML).join(''):`<p class="sv-empty">Aucune réponse pour « ${esc(q)} ». Essaie « parfum », « règles », « Zamzam »…<\/p>`;
   document.querySelectorAll('.sv-cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.svCat===cat));sync()}
- function render(view,header,renderDock,h){renderDock('accueil');header('Questions aux savants','#accueil');
+ function render(view,header,renderDock,h){renderDock('savants');header('Questions aux savants');
   const c=h.slice(7).replace(/^-/,'');cat=CAT[c]?c:'';if(cat)q='';open=null;
   view.innerHTML=`<section class="sv-hero"><div class="sv-glow" aria-hidden="true"><\/div>
    <span class="sv-eb">Questions aux savants<\/span>
@@ -5453,7 +5453,8 @@ window.JANAZA = { id:"janaza", title:"La prière mortuaire", sub:"Ṣalāt al-ja
  function stepLink(stepId){const c=STEP[stepId];if(!c)return '';const n=D.items.filter(x=>x.cat===c).length;if(!n)return '';
   return `<a class="sv-step" href="#savants-${c}">${mono(D.scholars[0].who)}<span><small>Questions aux savants<\/small><strong>${esc(CAT[c])} · ${n} réponse${n>1?'s':''} audio<\/strong><\/span>${SV.chev}<\/a>`}
  const homeCard=()=>`<a class="sv-home" href="#savants"><span class="sv-hi">${SV.mic}<\/span><span class="sv-ht"><small>Nouveau · audio traduit<\/small><strong>Questions aux savants<\/strong><span>${D.scholars.length>1?D.scholars.map(x=>x.short).join(', ').replace(/, ([^,]*)$/,' et $1')+' répondent':'Cheikh '+D.scholars[0].short+' répond'} à tes questions<\/span><\/span>${SV.chev}<\/a>`;
- window.SAV={render,stepLink,homeCard};
+ const dockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H11l-4 3.5V16H6.5a2 2 0 0 1-2-2z"/><path d="M10 8.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 13.6h.01"/><\/svg>';
+ window.SAV={render,stepLink,homeCard,dockIcon};
 })();
 </script>
 <script>
@@ -5479,8 +5480,8 @@ window.JANAZA = { id:"janaza", title:"La prière mortuaire", sub:"Ṣalāt al-ja
  function nextSection(){return S.find(s=>!done[s.id])}
  const PAR={omra:{list:S,pre:'etape',label:'Étape',back:'#omra'},medine:{list:MS,pre:'lieu',label:'Étape',back:'#medine'}};if(window.JANAZA)PAR.janaza={list:[window.JANAZA],pre:'janaza',label:'Fiche',back:'#accueil',solo:1};
  function parOf(id){return id==='janaza'&&PAR.janaza?PAR.janaza:S.some(x=>x.id===id)?PAR.omra:PAR.medine}
- function renderDock(cur){const items=[['accueil','Accueil','home'],['omra','Omra','kaaba'],['medine','Médine','mosque'],['favoris','Favoris','star']];if(window.AGENCY)items.splice(3,0,['groupe','Groupe','users']);
-  dock.innerHTML=items.map(([h,l,i])=>`<a href="#${h}" ${cur===h?'aria-current="page"':''}>${i==='users'?GI.users:ico(i)}${l}${h==='favoris'&&favs.length?`<span class="badge">${favs.length}</span>`:''}</a>`).join('')}
+ function renderDock(cur){const items=[['accueil','Accueil','home'],['omra','Omra','kaaba'],['medine','Médine','mosque'],['savants','Q&R','qa'],['favoris','Favoris','star']];if(!window.SAV)items.splice(3,1);if(window.AGENCY)items.splice(3,0,['groupe','Groupe','users']);
+  dock.innerHTML=items.map(([h,l,i])=>`<a href="#${h}" ${cur===h?'aria-current="page"':''}>${i==='users'?GI.users:i==='qa'?SAV.dockIcon:ico(i)}${l}${h==='favoris'&&favs.length?`<span class="badge">${favs.length}</span>`:''}</a>`).join('')}
  function header(title,back){top.innerHTML=(back?`<button type="button" class="ib" data-go="${back}" aria-label="Retour">${ico('back')}</button><span class="ttl">${title}</span>`:LOGO+'<span class="sp"></span>')+`<a class="ib" href="#recherche" aria-label="Rechercher">${ico('search')}</a><button type="button" class="ib ${showSet?'on':''}" data-settings aria-label="Réglages d’affichage" aria-expanded="${showSet}">${ico('sliders')}</button>`}
  function settingsHTML(){if(!showSet)return '';return `<div class="sheet"><div class="row"><span>Langues</span><div class="pills">${[['ph','Phonétique'],['ar','Arabe'],['fr','Français']].map(([k,l])=>`<button type="button" data-lang="${k}" aria-pressed="${!!langs[k]}">${l}</button>`).join('')}</div></div><div class="row"><span>Ma progression</span><div class="pills"><button type="button" data-resetall="${resetArm?'2':'1'}" style="${resetArm?'background:#B3261E;color:#fff;border-color:#B3261E':''}">${resetArm?'Confirmer : tout remettre à 0 %':'Recommencer à 0 %'}</button></div></div><div class="row"><span>Taille du texte</span><div class="pills">${[[0.9,'A−'],[1,'A'],[1.15,'A+'],[1.3,'A++']].map(([v,l])=>`<button type="button" data-fs="${v}" aria-pressed="${fs==v}">${l}</button>`).join('')}</div></div></div>`}
  function ring(pct,size=112,stroke=10){const r=(size-stroke)/2,c=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#3DDC97" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" style="filter:drop-shadow(0 0 6px rgba(61,220,151,.7))"/></svg>`}
@@ -5587,7 +5588,7 @@ window.JANAZA = { id:"janaza", title:"La prière mortuaire", sub:"Ṣalāt al-ja
  function byKey(key){const rest=key.slice(2),j=rest.lastIndexOf('-'),sid=rest.slice(0,j),k=+rest.slice(j+1);const P=parOf(sid),s=P.list.find(x=>x.id===sid);return s&&s.cards[k]?{html:card(s.id,s.cards[k],k),where:(P===PAR.omra?'Omra · ':P===PAR.medine?'Médine · ':'Bon à savoir · ')+s.title}:null}
  function favoris(){renderDock('favoris');header();
   view.innerHTML=settingsHTML()+`<span class="eyebrow">Ma sélection</span><h1>Favoris</h1>`+(favs.length?favs.map(k=>{const r=byKey(k);return r?`<span class="eyebrow" style="margin-bottom:-6px">${r.where}</span>`+r.html:''}).join(''):`<div class="empty">${ico('star')}<strong>Aucun favori pour l’instant</strong><span>Touche l’étoile d’une invocation pour la retrouver ici, même au milieu du tawaf.</span></div>`)}
- function index(){const out=[];[PAR.omra,PAR.medine,PAR.janaza].filter(Boolean).forEach(P=>P.list.forEach((s,si)=>s.cards.forEach((c,k)=>{if(c.ph||c.intro)out.push({h:`#${P.pre}-${s.id}`,jump:`c-${s.id}-${k}`,where:(P===PAR.omra?'Omra':P===PAR.medine?'Médine':'Bon à savoir')+' · '+s.title,title:c.title,txt:[c.title,c.ph,c.fr,c.intro].join(' ')})})));(window.SAVANTS_DATA?SAVANTS_DATA.items:[]).forEach(x=>out.push({h:'#savants',jump:'sv-'+x.id,where:'Questions aux savants · '+(x.who==='bb'?'Ibn Bāz':'Ibn ʿUthaymīn'),title:x.q,txt:x.q+' '+x.fr}));return out}
+ function index(){const out=[];[PAR.omra,PAR.medine,PAR.janaza].filter(Boolean).forEach(P=>P.list.forEach((s,si)=>s.cards.forEach((c,k)=>{if(c.ph||c.intro)out.push({h:`#${P.pre}-${s.id}`,jump:`c-${s.id}-${k}`,where:(P===PAR.omra?'Omra':P===PAR.medine?'Médine':'Bon à savoir')+' · '+s.title,title:c.title,txt:[c.title,c.ph,c.fr,c.intro].join(' ')})})));(window.SAVANTS_DATA?SAVANTS_DATA.items:[]).forEach(x=>out.push({h:'#savants',jump:'sv-'+x.id,where:'Questions aux savants · '+(SAVANTS_DATA.scholars.find(y=>y.who===x.who)||{}).short,title:x.q,txt:x.q+' '+x.fr}));return out}
  const IDX=index();
  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[‘’'ʿ]/g,'');
  function recherche(){renderDock('');header('Rechercher','#accueil');
